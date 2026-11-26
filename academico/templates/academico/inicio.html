@@ -1,0 +1,41 @@
+{% extends 'academico/base.html' %} {% block titulo %} Gestão Acadêmica - Início
+{% endblock %} {% block conteudo %}
+
+<h2>Visão geral</h2>
+<p>Acompanhe os registros do sistema acadêmico.</p>
+
+<section class="indicadores">
+  <div class="card">
+    <h2>{{ total_alunos }}</h2>
+    <p>Alunos cadastrados</p>
+  </div>
+
+  <div class="card">
+    <h2>{{ total_cursos }}</h2>
+    <p>Cursos cadastrados</p>
+  </div>
+
+  <div class="card">
+    <h2>{{ total_matriculas }}</h2>
+    <p>Matrículas realizadas</p>
+  </div>
+</section>
+
+<h2>Acesso rápido</h2>
+
+<a class="atalho" href="{% url 'lista_alunos' %}">
+  <h3>Consultar alunos</h3>
+  <p>Visualize todos os alunos cadastrados.</p>
+</a>
+
+<a class="atalho" href="{% url 'lista_cursos' %}">
+  <h3>Consultar cursos</h3>
+  <p>Consulte os cursos e seus alunos matriculados.</p>
+</a>
+
+<a class="atalho" href="{% url 'admin:index' %}">
+  <h3>Painel administrativo</h3>
+  <p>Gerencie os cadastros de alunos e cursos.</p>
+</a>
+
+{% endblock %}

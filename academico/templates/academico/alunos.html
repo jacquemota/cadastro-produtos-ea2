@@ -1,0 +1,49 @@
+{% extends 'academico/base.html' %} {% block titulo %} Gestão Acadêmica - Alunos
+{% endblock %} {% block conteudo %}
+
+<section class="painel">
+  <h2>Alunos cadastrados</h2>
+  <p>Total de alunos: {{ alunos|length }}</p>
+
+  <div class="tabela-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Sobrenome</th>
+          <th>E-mail</th>
+          <th>Cursos matriculados</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for aluno in alunos %}
+        <tr>
+          <td>{{ aluno.id }}</td>
+          <td>{{ aluno.nome|title }}</td>
+          <td>{{ aluno.sobrenome|title }}</td>
+          <td>{{ aluno.email|lower }}</td>
+
+          <td>
+            <ul>
+              {% for curso in aluno.cursos.all %}
+              <li>{{ curso.titulo }}</li>
+              {% empty %}
+              <li>Nenhuma matrícula.</li>
+              {% endfor %}
+            </ul>
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="5">Nenhum aluno cadastrado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}

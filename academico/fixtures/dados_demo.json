@@ -1,0 +1,109 @@
+[
+{
+    "model": "academico.curso",
+    "pk": 1,
+    "fields": {
+        "titulo": "Programação Python",
+        "descricao": "Introdução à linguagem Python, lógica de programação, funções e estruturas de dados."
+    }
+},
+{
+    "model": "academico.curso",
+    "pk": 2,
+    "fields": {
+        "titulo": "Banco de Dados",
+        "descricao": "Modelagem de dados, bancos relacionais e linguagem SQL."
+    }
+},
+{
+    "model": "academico.curso",
+    "pk": 3,
+    "fields": {
+        "titulo": "Desenvolvimento Web",
+        "descricao": "Desenvolvimento de aplicações web utilizando HTML, CSS e JavaScript."
+    }
+},
+{
+    "model": "academico.curso",
+    "pk": 4,
+    "fields": {
+        "titulo": "Framework Django",
+        "descricao": "Desenvolvimento de sistemas web com Django, models, views, templates e Django Admin."
+    }
+},
+{
+    "model": "academico.curso",
+    "pk": 5,
+    "fields": {
+        "titulo": "Segurança da Informação",
+        "descricao": "Fundamentos de segurança, proteção de dados e controle de acesso."
+    }
+},
+{
+    "model": "academico.aluno",
+    "pk": 1,
+    "fields": {
+        "nome": "MARIA",
+        "sobrenome": "SILVA",
+        "email": "MARIA.SILVA@EXAMPLE.COM",
+        "cursos": [
+            2,
+            3,
+            5
+        ]
+    }
+},
+{
+    "model": "academico.aluno",
+    "pk": 2,
+    "fields": {
+        "nome": "JOÃO",
+        "sobrenome": "SANTOS",
+        "email": "JOAO.SANTOS@EXAMPLE.COM",
+        "cursos": [
+            1,
+            3,
+            4
+        ]
+    }
+},
+{
+    "model": "academico.aluno",
+    "pk": 3,
+    "fields": {
+        "nome": "Ana",
+        "sobrenome": "Oliveira",
+        "email": "ana.oliveira@example.com",
+        "cursos": [
+            1,
+            2
+        ]
+    }
+},
+{
+    "model": "academico.aluno",
+    "pk": 4,
+    "fields": {
+        "nome": "PEDRO",
+        "sobrenome": "COSTA",
+        "email": "pedro.costa@example.com",
+        "cursos": [
+            3,
+            4
+        ]
+    }
+},
+{
+    "model": "academico.aluno",
+    "pk": 5,
+    "fields": {
+        "nome": "LUCAS",
+        "sobrenome": "ALMEIDA",
+        "email": "LUCAS.ALMEIDA@EXAMPLE.COM",
+        "cursos": [
+            2,
+            5
+        ]
+    }
+}
+]

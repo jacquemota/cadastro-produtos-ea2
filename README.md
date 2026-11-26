@@ -1,43 +1,60 @@
-# Cadastro de Produtos – EA2
+# Sistema de Gestão Acadêmica
 
-## Experiência de Aprendizagem 2
-
-**Tema:** Modelos, templates, formulários e views no Django.
+Projeto desenvolvido para a 1ª Experiência de Aprendizagem (EA), utilizando o framework Django.
 
 ## Objetivo
 
-Dar continuidade ao Sistema de Gestão Acadêmica desenvolvido na EA1, implementando o cadastro de produtos por meio de uma interface própria, sem depender do Django Admin.
+Desenvolver um sistema web para gerenciamento de alunos, cursos e matrículas.
 
-## Funcionalidades desenvolvidas
+## Funcionalidades
 
-- Modelo Produto com nome, descrição, preço e validade.
-- Template base.html reutilizável com bloco content.
-- Formulário ProdutoForm utilizando Django ModelForm.
-- View produto_new para validação e armazenamento dos dados.
-- Interface de cadastro de produtos.
-- Integração com o banco de dados.
-- Mensagem de confirmação de cadastro.
+- Cadastro de alunos com nome, sobrenome e e-mail.
+- Cadastro de cursos com título e descrição.
+- Relacionamento muitos para muitos entre alunos e cursos.
+- Gerenciamento pelo Django Admin.
+- Listagem de alunos e cursos utilizando URLs, views e templates.
+- Dashboard com indicadores acadêmicos.
+- Sete testes automatizados aprovados.
 
-## Tecnologias utilizadas
+## Tecnologias
 
-- Python
-- Django
+- Python 3.13
+- Django 5.2
 - SQLite
-- HTML
-- CSS
+- HTML e CSS
 - Git e GitHub
 
-## Estrutura da atividade
+## Instalação no Windows (PowerShell)
 
-| Etapa | Arquivo | Implementação |
-|---|---|---|
-| 1 | models.py | Modelo Produto |
-| 2 | base.html | Herança de templates |
-| 3 | forms.py | ProdutoForm |
-| 4 | views.py | View produto_new |
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 
-## Considerações finais
+$env:DJANGO_SECRET_KEY = (python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())")
 
-O projeto aplica os conceitos de desenvolvimento web com Django, integrando modelos, formulários, templates e views para permitir o cadastro e a persistência de produtos no banco de dados.
+python manage.py migrate
+python manage.py loaddata dados_demo
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-Projeto acadêmico desenvolvido para a segunda Experiência de Aprendizagem (EA2) do curso de Análise e Desenvolvimento de Sistemas.
+## Endereços do sistema
+
+- Início: http://127.0.0.1:8000/
+- Alunos: http://127.0.0.1:8000/alunos/
+- Cursos: http://127.0.0.1:8000/cursos/
+- Administração: http://127.0.0.1:8000/admin/
+
+## Testes automatizados
+
+```powershell
+python manage.py test academico
+```
+
+## Resultados
+
+O sistema foi validado com cinco alunos, cinco cursos,
+doze matrículas e sete testes automatizados aprovados.
+
+Projeto acadêmico desenvolvido para fins educacionais.
